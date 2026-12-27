@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SEMEN — Private Community Messaging &amp; Gatherings</title>
+    <meta
+      name="description"
+      content="Private bilingual messaging, community channels, and Semen Party event planning without phone numbers or emails. Install SEMEN as a fast PWA."
+    />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="SEMEN" />
+
+    <script>
+      (function () {
+        var saved = null;
+        try {
+          saved = window.localStorage.getItem('semen.theme');
+          if (saved) saved = saved.trim();
+        } catch (e) {}
+
+        var prefersDark = false;
+        try {
+          prefersDark =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (e) {}
+
+        var resolved =
+          saved === 'light' || saved === 'dark'
+            ? saved
+            : prefersDark
+            ? 'dark'
+            : 'light';
+
+        try {
+          var isDark = resolved === 'dark';
+          var root = document.documentElement;
+          root.dataset.theme = resolved;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'only light';
+          root.style.backgroundColor = isDark ? '#0C0E12' : '#F8F9FC';
+
+          var mTheme = document.querySelector('meta[name="theme-color"]');
+          if (mTheme) mTheme.setAttribute('content', isDark ? '#0C0E12' : '#FFFFFF');
+          var mScheme = document.querySelector('meta[name="color-scheme"]');
+          if (mScheme) mScheme.setAttribute('content', isDark ? 'dark' : 'only light');
+          var mApple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+          if (mApple) mApple.setAttribute('content', isDark ? 'black-translucent' : 'default');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Official Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/assets/aistudio/Glossy_Purple_Chat_Plane_Icon_4ccff24b.png" />
+
+    <!-- OpenGraph & Twitter Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SEMEN" />
+    <meta property="og:title" content="SEMEN — Private Community Messaging &amp; Gatherings" />
+    <meta
+      property="og:description"
+      content="Private bilingual messaging, community channels, and Semen Party event planning without phone numbers or emails."
+    />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SEMEN — Private Community Messaging &amp; Gatherings" />
+    <meta
+      name="twitter:description"
+      content="Private bilingual messaging, community channels, and Semen Party event planning without phone numbers or emails."
+    />
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+
+    <!-- Typography: Plus Jakarta Sans, DM Sans, JetBrains Mono, Vazirmatn (Persian RTL) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SEMEN",
+        "applicationCategory": "SocialNetworkingApplication",
+        "operatingSystem": "All",
+        "description": "Private bilingual social messaging, groups, channels, and Semen Party gathering platform with username-only accounts.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body class="antialiased selection:bg-[#7B4DFF]/25 selection:text-[#7B4DFF]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

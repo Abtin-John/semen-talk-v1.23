@@ -1,0 +1,6 @@
+{
+  "name": "SEMEN",
+  "description": "Private bilingual social messaging, community channels, and Semen Party event platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
